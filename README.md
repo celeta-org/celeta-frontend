@@ -61,8 +61,9 @@ src/
 ## Comunicação com o backend
 
 - HTTP REST/JSON via `rewrites` do Next.js (`/api/v1/*` → backend), mantendo cookie de sessão `httpOnly` na mesma origem.
-- Upload de currículo em `multipart/form-data`; visualização por URL assinada de curta duração.
-- Operações de IA e triagem com **polling** (3–5 s, backoff, pausa em aba oculta).
+- **Contrato da API em português**, igual às rotas de página (`/auth`, `/vagas`, `/candidato/*`, `/contratante/*`), campos JSON em português (`vagaId`, `statusTriagem`, `justificativa`) e valores de estado em inglês, como no banco. Contrato completo no [README do backend](https://github.com/celeta-org/celeta-backend#api); os mocks MSW seguem esse contrato.
+- Upload de currículo em `multipart/form-data` (PDF até 5 MB); visualização por URL assinada de curta duração (rotas `.../url`).
+- IA síncrona com timeout (`503` → preenchimento manual / busca textual). O andamento da triagem é acompanhado por **polling** de `statusTriagem` (3–5 s, backoff, pausa em aba oculta).
 - Sem WebSockets no MVP.
 
 ## Regras inegociáveis
