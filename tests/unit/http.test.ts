@@ -25,7 +25,7 @@ describe('cliente HTTP', () => {
         HttpResponse.json({ code: 'VALIDATION_ERROR', message: 'Dados inválidos.', details: [{ campo: 'email', mensagem: 'E-mail inválido.' }] }, { status: 422 }),
       ),
     );
-    const err = await http('/x', null, { method: 'POST', body: {} }).catch((e) => e);
+    const err = (await http('/x', null, { method: 'POST', body: {} }).catch((e: unknown) => e)) as ApiError;
     expect(err).toBeInstanceOf(ApiError);
     expect(err.status).toBe(422);
     expect(err.code).toBe('VALIDATION_ERROR');
