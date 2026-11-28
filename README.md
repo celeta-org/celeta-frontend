@@ -20,7 +20,7 @@ Backend: [celeta-org/celeta-backend](https://github.com/celeta-org/celeta-backen
 
 | Camada | Tecnologia |
 | --- | --- |
-| Framework | Next.js (App Router) |
+| Framework | Next.js 16 (App Router) |
 | Linguagem | TypeScript (`strict`) |
 | Estilos | TailwindCSS v4 (tokens via `@theme`) |
 | Estado de servidor | TanStack Query |
@@ -45,7 +45,7 @@ src/
 │  └─ <feature>/ { models/ services/ viewmodels/ views/ }
 ├─ shared/         # ui/, hooks/, lib/, models/
 ├─ mocks/          # Handlers MSW (contrato da API)
-├─ middleware.ts   # Guardas de rota
+├─ proxy.ts        # Guardas de rota (antigo middleware.ts)
 └─ tests/          # E2E (Playwright)
 ```
 

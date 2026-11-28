@@ -28,8 +28,6 @@ const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // As fronteiras MVVM são verificadas por `npm run lint` (scripts/check-mvvm.mjs).
-  eslint: { ignoreDuringBuilds: true },
   // Mesma origem para o cookie de sessão: /api/v1/* é encaminhado ao backend.
   async rewrites() {
     return [{ source: '/api/v1/:path*', destination: `${API_URL}/api/v1/:path*` }];

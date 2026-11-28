@@ -7,7 +7,7 @@ const SESSION_COOKIE = 'celeta_sessao';
  * preservando o destino. A verificação de papel e validade fica nos layouts
  * de servidor e, de forma autoritativa, no backend.
  */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   if (!req.cookies.has(SESSION_COOKIE)) {
     const url = req.nextUrl.clone();
