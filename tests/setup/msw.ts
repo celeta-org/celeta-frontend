@@ -1,4 +1,5 @@
 import { setupServer } from 'msw/node';
 
-export const API = 'http://localhost/api/v1';
+// O cliente usa caminhos relativos (mesma origem); os handlers casam pelo caminho.
+export const API = '/api/v1';
 export const server = setupServer();
