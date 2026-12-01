@@ -25,9 +25,9 @@ Backend: [celeta-org/celeta-backend](https://github.com/celeta-org/celeta-backen
 | Estilos | TailwindCSS v4 (tokens via `@theme`) |
 | Estado de servidor | TanStack Query |
 | Formulários | React Hook Form + Zod |
-| UI | shadcn/ui (Radix) + lucide-react |
-| Testes | Vitest, React Testing Library, MSW, Playwright, axe |
-| Qualidade | ESLint (fronteiras MVVM), Prettier, `tsc --noEmit` |
+| UI | Componentes próprios em `shared/ui` + lucide-react |
+| Testes | Vitest, React Testing Library, MSW (Playwright e axe entram no PR de triagem) |
+| Qualidade | `scripts/check-mvvm.mjs` (fronteiras MVVM), `tsc --noEmit` |
 | Deploy | Vercel (plano gratuito) |
 
 ## Arquitetura — MVVM com React Hooks
@@ -44,9 +44,9 @@ src/
 ├─ features/       # auth, perfil, vagas, descoberta, candidaturas, triagem
 │  └─ <feature>/ { models/ services/ viewmodels/ views/ }
 ├─ shared/         # ui/, hooks/, lib/, models/
-├─ mocks/          # Handlers MSW (contrato da API)
-├─ proxy.ts        # Guardas de rota (antigo middleware.ts)
-└─ tests/          # E2E (Playwright)
+└─ proxy.ts        # Guardas de rota (antigo middleware.ts)
+tests/             # Vitest + MSW (setup/ e unit/)
+
 ```
 
 ## Renderização e SEO
@@ -75,38 +75,45 @@ src/
 
 ## Como rodar
 
-Requisitos: Node.js LTS e pnpm.
+Requisitos: Node.js 22.12+ e o [backend](https://github.com/celeta-org/celeta-backend#como-rodar) rodando em `http://localhost:3333`. O frontend não usa Docker nem banco.
 
 ```bash
-pnpm install
+npm install
 cp .env.example .env.local
-pnpm dev            # http://localhost:3000
+npm run dev            # http://localhost:3000
 ```
-
-Variáveis de ambiente:
 
 | Variável | Descrição |
 | --- | --- |
-| `API_URL` | URL do backend (usada no servidor e nos rewrites). |
-| `NEXT_PUBLIC_SITE_URL` | URL pública do site (metadados, sitemap). |
-| `NEXT_PUBLIC_API_MOCKING` | `enabled` para usar mocks MSW sem backend. |
+| `API_URL` | URL do backend (rewrites `/api/v1/*` e Server Components). Padrão `http://localhost:3333`. |
+| `NEXT_PUBLIC_SITE_URL` | URL pública do site (metadados, sitemap). Padrão `http://localhost:3000`. |
+
+Se o login mostrar "Não foi possível conectar", o backend está desligado ou o `API_URL` está errado. Mais erros comuns em [docs/desenvolvimento.md](docs/desenvolvimento.md#erros-comuns).
 
 ## Scripts
 
 | Comando | O que faz |
 | --- | --- |
-| `pnpm dev` | Servidor de desenvolvimento. |
-| `pnpm build` / `pnpm start` | Build e execução de produção. |
-| `pnpm lint` | ESLint. |
-| `pnpm typecheck` | `tsc --noEmit`. |
-| `pnpm test` | Testes unitários (Vitest). |
-| `pnpm test:e2e` | E2E (Playwright). |
+| `npm run dev` | Servidor de desenvolvimento. |
+| `npm run build` / `npm start` | Build e execução de produção. |
+| `npm run lint` | Fronteiras MVVM. |
+| `npm run typecheck` | `tsc --noEmit`. |
+| `npm test` | Testes unitários (Vitest). |
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/arquitetura.md](docs/arquitetura.md) | Como o código está organizado hoje. |
+| [docs/desenvolvimento.md](docs/desenvolvimento.md) | Rodar, testar, erros comuns, criar tela nova. |
+| [docs/estado-e-roadmap.md](docs/estado-e-roadmap.md) | O que está pronto e o que falta. |
+| [docs/prd-frontend.md](docs/prd-frontend.md) | Requisitos completos (PRD v1.1). |
 
 ## Fluxo de trabalho
 
 - Branch principal: `main`. Trabalho em `feat/*`, `fix/*`, `chore/*`.
 - Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
-- Todo PR passa no CI: lint → typecheck → testes → build → E2E dos fluxos críticos.
+- Todo PR passa no CI: MVVM → typecheck → testes → build.
 
 **Definição de pronto:** estados de carregamento/vazio/erro, ViewModel testado, sem violação MVVM nem erro de TS, responsivo, acessível (WCAG 2.1 AA) e sem dado pessoal em URL, título, logs ou storage.
 
