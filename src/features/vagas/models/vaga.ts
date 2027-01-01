@@ -57,3 +57,24 @@ export const novaVagaParaApi = (f: NovaVagaForm) => ({
   modalidade: f.modalidade || null,
   localizacao: f.localizacao || null,
 });
+
+/** Vaga publicada, como aparece para qualquer visitante (sem critérios internos nem candidatos). */
+export const vagaPublicaSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  titulo: z.string(),
+  descricao: z.string(),
+  areaProfissional: z.string().nullable(),
+  senioridade: senioridadeSchema.nullable(),
+  modalidade: modalidadeSchema.nullable(),
+  localizacao: z.string().nullable(),
+  requisitos: z.unknown().nullable(),
+  status: statusVagaSchema,
+  empresa: z.object({ nome: z.string() }),
+  publicadaEm: z.string().nullable(),
+  encerradaEm: z.string().nullable(),
+});
+export type VagaPublica = z.infer<typeof vagaPublicaSchema>;
+export const listaVagasPublicasSchema = paginated(vagaPublicaSchema);
+export type Senioridade = z.infer<typeof senioridadeSchema>;
+export type Modalidade = z.infer<typeof modalidadeSchema>;
